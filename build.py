@@ -12,8 +12,10 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -83,7 +85,7 @@ def read(issue, games, form):
     if notes:
         report["notes"] = notes
     report["by"] = (issue.get("user") or {}).get("login") or "ghost"
-    report["date"] = issue["created_at"][:10]
+    report["date"], report["time"] = issue["created_at"][:10], issue["created_at"]
     report["issue"] = issue["number"]
     return report
 
@@ -174,6 +176,27 @@ def check_known(line, games, form):
     return report
 
 
+def add_times(lines, reports, blame):
+    """Gives our own results the time their line in known.json was written, from "git blame --line-porcelain", to sort
+    them among the others of that day. A line written on another day than its date keeps only the date."""
+    written, fields = {}, {}
+    for text in blame.splitlines():
+        if not text.startswith("\t"):
+            key, _, value = text.partition(" ")
+            fields[key] = value
+            continue
+        try:
+            line = json.loads(text.strip().rstrip(","))
+        except ValueError:   # a bracket, or a result spread over several lines
+            continue
+        zone = datetime.strptime(fields["author-tz"], "%z").tzinfo
+        written[json.dumps(line)] = datetime.fromtimestamp(int(fields["author-time"]), zone)
+    for line, report in zip(lines, reports):
+        time = written.get(json.dumps(line))
+        if time and f"{time:%Y-%m-%d}" == report["date"]:
+            report["time"] = f"{time.astimezone(timezone.utc):%Y-%m-%dT%H:%M:%SZ}"
+
+
 def main():
     options = argparse.ArgumentParser()
     options.add_argument("--github", action="store_true")
@@ -185,9 +208,12 @@ def main():
     games = {game["id"] for game in load(SITE / "games.json")}
     form = load(SITE / "form.json")
     try:
-        reports = [check_known(line, games, form) for line in load(HERE / "known.json")]
+        known = load(HERE / "known.json")
+        reports = [check_known(line, games, form) for line in known]
     except ValueError as problem:   # not JSON, or a wrong word in it
         sys.exit(f"known.json: {problem}")
+    add_times(known, reports, subprocess.run(["git", "blame", "--line-porcelain", "known.json"], cwd=HERE, check=True,
+                                             capture_output=True, encoding="utf-8").stdout)
 
     issues = load(options.issues) if options.issues else all_issues() if options.github else []
     sent, outcome = collect(issues, games, form)

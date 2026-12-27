@@ -29,7 +29,8 @@ class Reports(unittest.TestCase):
         self.assertEqual(problems, [None])
         self.assertEqual(reports, [{"game": "crazy-taxi", "result": "great", "cpu": "stock", "memory": "64", "build": "2026-12-27b",
                                     "region": "E", "image": "cdi", "played": "hour", "problems": ["slowdown", "sound"],
-                                    "notes": "Slow in the tunnel", "by": "tester", "date": "2026-12-01", "issue": 1}])
+                                    "notes": "Slow in the tunnel", "by": "tester", "date": "2026-12-01",
+                                    "time": "2026-12-01T10:00:00Z", "issue": 1}])
 
     def test_line_ends_of_a_browser(self):
         one = issue(notes="a\nb")
@@ -107,6 +108,17 @@ class Tidying(unittest.TestCase):
         self.assertEqual(self.calls(issue(), "wrong"), [("POST", "issues/1/labels"), ("POST", "issues/1/comments")])
         self.assertEqual(self.calls(issue(labels=[build.UNREAD]), "wrong"), [])
         self.assertEqual(self.calls(issue(labels=[build.UNREAD]))[0], ("DELETE", "issues/1/labels/unreadable%20report"))
+
+
+class Times(unittest.TestCase):
+    def test_time_of_a_known_result(self):
+        line = {"game": "crazy-taxi", "result": "great", "date": "2026-12-27"}
+        blame = "\n".join(["0123 1 1 1", "author-time 1798330406", "author-tz +1100", "\t[",
+                           "0123 2 2 1", "author-time WHEN", "author-tz +1100", "\t" + json.dumps(line) + ","])
+        for seconds, time in ((1798361606, "2026-12-27T08:53:26Z"), (1798361606 + 86400, None)):   # that day, and the next
+            report = dict(line)
+            build.add_times([line], [report], blame.replace("WHEN", str(seconds)))
+            self.assertEqual(report.get("time"), time)
 
 
 if __name__ == "__main__":

@@ -32,6 +32,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+          fetch-depth: 0   # build.py asks git when each line of known.json was written
           persist-credentials: false
       - run: python3 test_build.py
       - run: python3 build.py --github --tidy

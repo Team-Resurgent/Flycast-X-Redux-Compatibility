@@ -10,13 +10,14 @@ const make = (tag, props = {}, ...children) => {
 };
 const plainText = text => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const words = text => plainText(text).replace(/['’.]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const inOrder = new Intl.Collator("en", { numeric: true }).compare;
 const REGIONS = { U: "USA", E: "Europe", J: "Japan" };
 const KINDS = { independent: "independent", unreleased: "unreleased", software: "browser or tool" };
 
 let form, repo, games;
 const byId = new Map();
 const label = (list, id) => form[list].find(option => option.id === id)?.label ?? id;
-const wanted = { result: "", cpu: "", ram: "", kind: "", order: "tested", text: "" };
+const wanted = { result: "", cpu: "", ram: "", kind: "", order: "latest", text: "" };
 
 /* What most of the five newest reports say; between equals, the one said last. */
 function verdict(reports) {
@@ -33,6 +34,18 @@ function badge(result, count) {
   return node;
 }
 
+/* The time of a report, or only its day: a day alone counts as older than any time on that day. */
+const when = report => report.time ?? report.date;
+const newestFirst = (a, b) => a < b ? 1 : a > b ? -1 : 0;
+
+function byTitle(a, b) {
+  for (let i = 0; i < Math.min(a.sort.length, b.sort.length); i++) {
+    const order = inOrder(a.sort[i], b.sort[i]);
+    if (order) return order;
+  }
+  return a.sort.length - b.sort.length;
+}
+
 function prepare(list, reports) {
   games = list;
   for (const game of games) {
@@ -41,15 +54,17 @@ function prepare(list, reports) {
     // searched by the start of each word, or of a whole title without its spaces
     const names = [game.title, ...(game.also ?? [])].map(words);
     game.find = " " + [...names, ...names.map(name => name.replaceAll(" ", ""))].join(" ");
-    game.sort = plainText(game.title.replace(/^The /, ""));
+    // name and subtitle apart, so that "Evolution: ..." comes before "Evolution 2: ..."
+    game.sort = game.title.replace(/^The /, "").replace(/ 'n /g, "n ").split(":").map(words);
   }
+  games.sort(byTitle);
   for (const report of reports) byId.get(report.game)?.reports.push(report);
   for (const game of games) {
-    game.reports.sort((a, b) => b.date.localeCompare(a.date) || (b.issue ?? 0) - (a.issue ?? 0));
+    game.reports.sort((a, b) => newestFirst(when(a), when(b)) || (b.issue ?? 0) - (a.issue ?? 0));
     game.on = [];
     for (const cpu of form.cpus) for (const memory of form.memory) {
       const some = game.reports.filter(report => report.cpu === cpu.id && report.memory === memory.id);
-      if (some.length) game.on.push({ cpu: cpu.id, memory: memory.id, result: verdict(some), count: some.length });
+      if (some.length) game.on.push({ cpu: cpu.id, memory: memory.id, result: verdict(some), count: some.length, latest: when(some[0]) });
     }
     game.row = row(game);
   }
@@ -115,7 +130,9 @@ function toggle(game, open = !game.details) {
 }
 
 /* The results that count for the chosen CPU and memory. */
-const results = game => game.on.filter(on => (!wanted.cpu || on.cpu === wanted.cpu) && (!wanted.ram || on.memory === wanted.ram)).map(on => on.result);
+const counted = game => game.on.filter(on => (!wanted.cpu || on.cpu === wanted.cpu) && (!wanted.ram || on.memory === wanted.ram));
+const results = game => counted(game).map(on => on.result);
+const latest = game => counted(game).map(on => on.latest).sort(newestFirst)[0] ?? "";
 
 function matches(game, text) {
   return text.split(" ").every(word => game.find.includes(" " + word)) || game.find.includes(" " + text.replaceAll(" ", ""));
@@ -140,11 +157,9 @@ function show() {
     button.setAttribute("aria-pressed", button.dataset.result === wanted.result);
   }
   const shown = near.filter(game => !wanted.result || (wanted.result === "none" ? !results(game).length : results(game).includes(wanted.result)));
-  const byTitle = (a, b) => a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0;
   shown.sort({
     title: byTitle,
-    tested: (a, b) => (results(b).length > 0) - (results(a).length > 0) || byTitle(a, b),
-    latest: (a, b) => (b.reports[0]?.date ?? "").localeCompare(a.reports[0]?.date ?? "") || byTitle(a, b),
+    latest: (a, b) => newestFirst(latest(a), latest(b)) || byTitle(a, b),
   }[wanted.order]);
   $("rows").replaceChildren(...shown.flatMap(game => game.details ? [game.row, game.details] : [game.row]));
   $("games").hidden = !shown.length;
