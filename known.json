@@ -5,9 +5,9 @@
 {"game": "tony-hawks-pro-skater-2", "result": "great", "date": "2026-12-26", "notes": "A full run of the Hangar at full speed."},
 {"game": "headhunter", "result": "great", "date": "2026-12-26", "notes": "The training section runs at full speed. Not tested further in."},
 {"game": "ecco-the-dolphin-defender-of-the-future", "result": "great", "date": "2026-12-26", "notes": "Full speed in play, fog included."},
-{"game": "bust-a-move-4", "result": "great", "date": "2026-12-27", "notes": "Full speed."},
+{"game": "bust-a-move-4", "result": "great", "date": "2026-12-27", "build": "2026-12-27e", "notes": "Full speed, after a slower opening."},
 {"game": "ikaruga", "result": "playable", "date": "2026-12-26", "problems": ["slowdown"], "notes": "Full speed except in the heaviest firefights, which drop to about 90-95%."},
-{"game": "virtua-tennis", "result": "playable", "date": "2026-12-27", "problems": ["slowdown"], "notes": "Matches run at about 90% speed."},
-{"game": "virtua-striker-2", "result": "playable", "date": "2026-12-27", "problems": ["slowdown", "graphics"], "notes": "Matches run at about 80-85% speed. The players' shadows are missing."},
-{"game": "sega-rally-championship-2", "result": "playable", "date": "2026-12-27", "problems": ["slowdown"], "notes": "Races run at about 80% speed."}
+{"game": "virtua-tennis", "result": "playable", "date": "2026-12-27", "problems": ["slowdown", "graphics"], "build": "2026-12-27e", "notes": "Matches run at about 97% speed, with short dips to about 90%. The white lines of the court break up at some camera angles."},
+{"game": "virtua-striker-2", "result": "playable", "date": "2026-12-27", "problems": ["slowdown", "graphics"], "build": "2026-12-27e", "notes": "Matches run at about 90% speed, and drop to about 75% in the busiest views. The players' shadows are missing."},
+{"game": "sega-rally-championship-2", "result": "playable", "date": "2026-12-27", "problems": ["slowdown"], "build": "2026-12-27e", "notes": "Races run at about 97% speed. The menus, loading and the start of a race are slower."}
 ]
