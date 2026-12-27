@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flycast-X Redux compatibility</title>
+<meta name="description" content="How every Dreamcast game runs on the original Xbox with Flycast-X Redux, as tested by players.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23d9480f'/%3E%3Cpath d='M4 8.5l3 3 5-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="project">Flycast-X Redux</p>
+    <h1>Dreamcast games on the original Xbox</h1>
+    <p class="lead">Every Dreamcast game, and how it runs in Flycast-X Redux on stock and upgraded consoles. Played one? Add your result.</p>
+    <button type="button" class="main" id="report-any">Report a game</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="totals" class="totals" role="group" aria-label="Show games by result"></div>
+
+  <div class="filters">
+    <label class="search">Find a game
+      <input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Title, in any region">
+    </label>
+    <label>CPU <select id="cpu"><option value="">Any CPU</option></select></label>
+    <label>Memory <select id="ram"><option value="">Any memory</option></select></label>
+    <label>Kind
+      <select id="kind">
+        <option value="">Everything</option>
+        <option value="licensed">Licensed games</option>
+        <option value="independent">Independent games</option>
+        <option value="unreleased">Unreleased games</option>
+        <option value="software">Browsers and tools</option>
+      </select>
+    </label>
+    <label>Order
+      <select id="order">
+        <option value="tested">Tested first</option>
+        <option value="title">Title</option>
+        <option value="latest">Latest report</option>
+      </select>
+    </label>
+  </div>
+
+  <p id="count" class="count" role="status">Loading the list…</p>
+
+  <table id="games" hidden>
+    <thead><tr id="heads"><th scope="col">Game</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="none" class="none" hidden>No game matches. <button type="button" class="link" id="clear">Clear the filters</button> or <a id="missing" href="#" target="_blank" rel="noopener">tell us about a missing game</a>.</p>
+</main>
+
+<footer class="wrap foot">
+  <p>Each cell shows what most of the five newest reports for that CPU and memory say. Reports are <a id="repo" href="#">GitHub issues</a>: they show your GitHub name, and you can edit yours at any time.</p>
+  <p>Game list based on Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_Dreamcast_games">List of Dreamcast games</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with additions. This project isn't connected to Sega or Microsoft.</p>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="form" novalidate>
+    <div class="dialog-head">
+      <h2 id="dialog-title">Report a game</h2>
+      <button type="button" class="close" id="close" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body" id="fields">
+      <div class="field">
+        <label for="game">Game</label>
+        <input id="game" name="game" autocomplete="off" spellcheck="false" placeholder="Type part of the title" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="picks">
+        <ul id="picks" role="listbox" aria-label="Games" hidden></ul>
+        <p class="error" id="game-error"></p>
+      </div>
+      <fieldset id="result"><legend>How does it run?</legend><div class="choices"></div><p class="error"></p></fieldset>
+      <fieldset id="cpus"><legend>CPU</legend><div class="choices across"></div><p class="error"></p></fieldset>
+      <div class="field" id="speed" hidden>
+        <label for="mhz">CPU speed in MHz</label>
+        <input id="mhz" name="mhz" inputmode="numeric">
+        <p class="error" id="mhz-error"></p>
+      </div>
+      <fieldset id="memories"><legend>Memory</legend><div class="choices across"></div><p class="error"></p></fieldset>
+      <div class="field">
+        <label for="build">Flycast-X build</label>
+        <input id="build" name="build" maxlength="40" placeholder="For example 2026-12-27b">
+        <p class="hint">The date in the name of the zip you installed.</p>
+        <p class="error" id="build-error"></p>
+      </div>
+      <div class="pair three">
+        <div class="field"><label for="region">Game version</label><select id="region" name="region"></select></div>
+        <div class="field"><label for="image">Disc image</label><select id="image" name="image"></select></div>
+        <div class="field"><label for="played">Played</label><select id="played" name="played"></select></div>
+      </div>
+      <fieldset id="problems"><legend>Any problems with</legend><div class="ticks"></div></fieldset>
+      <div class="field">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="3" maxlength="600" placeholder="Where does it slow down or crash? What does the speed display show?"></textarea>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <p>Next, GitHub opens with your report filled in. Sign in there and press Create to send it.</p>
+      <button type="submit" class="main">Continue on GitHub</button>
+    </div>
+    <div class="dialog-body sent" id="sent" hidden>
+      <p><strong>One step left: press Create on the GitHub page.</strong></p>
+      <p>Your result shows up here a few minutes after that. If GitHub didn't open, <a id="again" href="#" target="_blank" rel="noopener">open your report</a>.</p>
+      <button type="button" class="main" id="done">Done</button>
+    </div>
+  </form>
+</dialog>
+<noscript><p class="wrap">This page needs JavaScript to show the list.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

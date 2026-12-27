@@ -1,0 +1,42 @@
+{
+"results": [
+  {"id": "great", "label": "Runs great", "about": "Full speed or close to it, and nothing wrong that matters"},
+  {"id": "playable", "label": "Playable", "about": "Some slowdown or glitches, but you can play it"},
+  {"id": "slow", "label": "Too slow", "about": "It runs, but slowdown makes it unplayable"},
+  {"id": "crash", "label": "Crashes", "about": "It starts, then crashes or freezes"},
+  {"id": "noboot", "label": "Doesn't start", "about": "It never gets to the title screen"}
+],
+"cpus": [
+  {"id": "stock", "label": "Stock CPU", "short": "Stock CPU", "detail": "733 MHz", "about": "The original, at 733 MHz"},
+  {"id": "overclocked", "label": "Overclocked CPU", "short": "Overclocked", "detail": "stock CPU above 733 MHz", "about": "The original, sped up"},
+  {"id": "upgraded", "label": "Upgraded CPU", "short": "Upgraded CPU", "detail": "1.4 GHz and others", "about": "A faster one fitted, like 1.4 GHz"}
+],
+"memory": [
+  {"id": "64", "label": "64 MB", "about": "Not upgraded"},
+  {"id": "128", "label": "128 MB", "about": "Upgraded"},
+  {"id": "256", "label": "256 MB", "about": "Upgraded"}
+],
+"region": [
+  {"id": "U", "label": "USA"},
+  {"id": "E", "label": "Europe"},
+  {"id": "J", "label": "Japan"},
+  {"id": "O", "label": "Other"}
+],
+"image": [
+  {"id": "gdi", "label": "GDI"},
+  {"id": "cdi", "label": "CDI"}
+],
+"played": [
+  {"id": "menus", "label": "Only the menus"},
+  {"id": "minutes", "label": "A few minutes"},
+  {"id": "hour", "label": "An hour or more"},
+  {"id": "finished", "label": "Finished the game"}
+],
+"problems": [
+  {"id": "slowdown", "label": "Slowdown"},
+  {"id": "graphics", "label": "Graphics"},
+  {"id": "sound", "label": "Sound"},
+  {"id": "controls", "label": "Controls"},
+  {"id": "saving", "label": "Saving"}
+]
+}

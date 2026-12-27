@@ -1,0 +1,13 @@
+[
+{"game": "crazy-taxi", "result": "great", "date": "2026-12-26", "notes": "The demo drive and the city streets hold full speed."},
+{"game": "mr-driller", "result": "great", "date": "2026-12-26", "notes": "Full speed."},
+{"game": "tony-hawks-pro-skater", "result": "great", "date": "2026-12-26", "notes": "A full run of the Warehouse at full speed."},
+{"game": "tony-hawks-pro-skater-2", "result": "great", "date": "2026-12-26", "notes": "A full run of the Hangar at full speed."},
+{"game": "headhunter", "result": "great", "date": "2026-12-26", "notes": "The training section runs at full speed. Not tested further in."},
+{"game": "ecco-the-dolphin-defender-of-the-future", "result": "great", "date": "2026-12-26", "notes": "Full speed in play, fog included."},
+{"game": "bust-a-move-4", "result": "great", "date": "2026-12-27", "notes": "Full speed."},
+{"game": "ikaruga", "result": "playable", "date": "2026-12-26", "problems": ["slowdown"], "notes": "Full speed except in the heaviest firefights, which drop to about 90-95%."},
+{"game": "virtua-tennis", "result": "playable", "date": "2026-12-27", "problems": ["slowdown"], "notes": "Matches run at about 90% speed."},
+{"game": "virtua-striker-2", "result": "playable", "date": "2026-12-27", "problems": ["slowdown", "graphics"], "notes": "Matches run at about 80-85% speed. The players' shadows are missing."},
+{"game": "sega-rally-championship-2", "result": "playable", "date": "2026-12-27", "problems": ["slowdown"], "notes": "Races run at about 80% speed."}
+]
