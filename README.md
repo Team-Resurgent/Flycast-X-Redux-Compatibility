@@ -2,7 +2,7 @@
 
 How every Dreamcast game runs on the original Xbox with Flycast-X Redux, with each CPU and amount of memory:
 
-**https://horneydvl.github.io/Flycast-X-Redux-Compatibility/**
+**https://team-resurgent.github.io/Flycast-X-Redux-Compatibility/**
 
 To report a game, use the form on the page. It opens a ready-made GitHub issue; press Create to send it. The page
 shows it a few minutes later, and the issue is labelled and closed.

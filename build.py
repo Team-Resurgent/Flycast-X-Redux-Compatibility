@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE / "site"
-REPO = os.environ.get("GITHUB_REPOSITORY", "HoRnEyDvL/Flycast-X-Redux-Compatibility")
+REPO = os.environ.get("GITHUB_REPOSITORY", "Team-Resurgent/Flycast-X-Redux-Compatibility")
 PREFIX = "[Compat]"
 READ, UNREAD, HIDDEN = "compatibility", "unreadable report", "invalid"
 MAX_NOTES = 600
