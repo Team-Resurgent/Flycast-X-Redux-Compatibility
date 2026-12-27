@@ -118,6 +118,7 @@ h2 { font-size: 1.25rem; }
 .dialog-foot { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 14px 20px; border-top: 1px solid var(--line); }
 .dialog-foot p, .hint { color: var(--soft); font-size: .88rem; }
 .hint { margin-top: 4px; }
+legend + .hint { margin: 0 0 8px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: 6px; }
 .choices { display: grid; gap: 6px; }

@@ -1,8 +1,8 @@
 {
 "results": [
-  {"id": "great", "label": "Runs great", "about": "Full speed or close to it, and nothing wrong that matters"},
-  {"id": "playable", "label": "Playable", "about": "Some slowdown or glitches, but you can play it"},
-  {"id": "slow", "label": "Too slow", "about": "It runs, but slowdown makes it unplayable"},
+  {"id": "great", "label": "Runs great", "about": "98-100% speed nearly all the time, and nothing wrong that matters"},
+  {"id": "playable", "label": "Playable", "about": "Mostly 80-98% speed, or a fault you notice, such as missing shadows"},
+  {"id": "slow", "label": "Too slow", "about": "Below 80% speed most of the time"},
   {"id": "crash", "label": "Crashes", "about": "It starts, then crashes or freezes"},
   {"id": "noboot", "label": "Doesn't start", "about": "It never gets to the title screen"}
 ],
