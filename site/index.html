@@ -10,16 +10,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="banner" class="banner" hidden>
+  <div class="wrap">
+    <p><strong>New test build: <span id="newest"></span></strong> <span id="summary"></span></p>
+    <a href="#changes">What's changed</a>
+    <button type="button" class="close" id="banner-close" aria-label="Close">×</button>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <p class="project">Flycast-X Redux</p>
     <h1>Dreamcast games on the original Xbox</h1>
     <p class="lead">Every Dreamcast game, and how it runs in Flycast-X Redux on stock and upgraded consoles. Played one? Add your result.</p>
+    <p class="to-changes"><a href="#changes">Test builds and what's changed</a></p>
     <button type="button" class="main" id="report-any">Report a game</button>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="list">
   <div id="totals" class="totals" role="group" aria-label="Show games by result"></div>
 
   <div class="filters">
@@ -54,8 +62,15 @@
   <p id="none" class="none" hidden>No game matches. <button type="button" class="link" id="clear">Clear the filters</button> or <a id="missing" href="#" target="_blank" rel="noopener">tell us about a missing game</a>.</p>
 </main>
 
+<main class="wrap changes" id="changes" hidden>
+  <p><a href="#">‹ All games</a></p>
+  <h2 id="changes-title" tabindex="-1">Test builds and what's changed</h2>
+  <p class="quiet">The builds aren't on this site. Testers get the zip from the team, the same way as before. Speeds are parts of the Dreamcast's full speed, on a console with the stock 733 MHz CPU.</p>
+  <div id="builds"></div>
+</main>
+
 <footer class="wrap foot">
-  <p>Each cell shows what most of the five newest reports for that CPU and memory say. Reports are <a id="repo" href="#">GitHub issues</a>: they show your GitHub name, and you can edit yours at any time.</p>
+  <p>Each result is what most of the five newest reports say, counting only the newest build tested with that CPU and memory. Click a game to see how earlier builds did. Reports are <a id="repo" href="#">GitHub issues</a>: they show your GitHub name, and you can edit yours at any time.</p>
   <p>Game list based on Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_Dreamcast_games">List of Dreamcast games</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with additions. This project isn't connected to Sega or Microsoft.</p>
 </footer>
 
@@ -82,7 +97,8 @@
       <fieldset id="memories"><legend>Memory</legend><div class="choices across"></div><p class="error"></p></fieldset>
       <div class="field">
         <label for="build">Flycast-X build</label>
-        <input id="build" name="build" maxlength="40" placeholder="For example 2026-12-27b">
+        <select id="build" name="build"></select>
+        <input id="build-other" maxlength="40" placeholder="The date in the zip's name" aria-label="Name of the build" hidden>
         <p class="hint">The date in the name of the zip you installed.</p>
         <p class="error" id="build-error"></p>
       </div>

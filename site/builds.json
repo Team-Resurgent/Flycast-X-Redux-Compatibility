@@ -1,0 +1,93 @@
+[
+{
+"name": "2026-12-29",
+"summary": "A menu in the game, save states, up to four players, and many fixes.",
+"highlights": [
+  "**A menu in the game**: press Back. It has the controls, save states, cheats, changing discs and going back to the list of games. Holding Start + Back is gone.",
+  "**Save states**: five for each game.",
+  "**Up to four players, rumble, and buttons you can change.**",
+  "**.chd discs** can be played, and .cdi and .cue images load faster.",
+  "**Fixed**: Dino Crisis and Deep Fighter stopped with a red screen soon after they started, and Fur Fighters after some minutes.",
+  "**Faster**: Virtua Tennis, Virtua Striker, Centipede, 4x4 Evo, and the movies of 4 Wheel Thunder and Evil Dead."
+],
+"test": ["dino-crisis", "deep-fighter", "fur-fighters", "star-wars-episode-i-jedi-power-battles", "centipede", "evil-dead-hail-to-the-king", "4x4-evo", "4-wheel-thunder", "virtua-tennis", "virtua-striker-2", "sega-rally-championship-2"],
+"known": [
+  "**Vigilante 8: 2nd Offense** can lock up the whole console, which then has to be switched off and on. It is being looked into.",
+  "**4x4 Evo** is still slow in a race, between about 50% and 80%. It also slows down for some seconds while it loads, before the movie."
+],
+"changes": {
+  "New": [
+    "**A menu in the game**: press Back. The game waits while it is open. Holding Start + Back is gone: \"Back to the list of games\" is in the menu, and so are \"Restart game\" and \"Exit to dashboard\".",
+    "**Buttons can be changed**: Controls in the menu, for every button of the Dreamcast's controller.",
+    "**Rumble**: full, medium, low or off, in the same place. The rumble pack takes the place of the second memory card, so that card is only there with rumble off. Nothing on it is lost. At full, a game's faintest vibrations can be felt too, such as the engine of a standing taxi in Crazy Taxi.",
+    "**Up to four players**: each further controller is there as soon as it is plugged in. Only player 1 has a memory card.",
+    "**Changing discs**: \"Change disc\" in the menu, for games on more than one. Do it when the game asks for the next disc: at another moment the game may end and leave you in the Dreamcast's own menu, as on a real one.",
+    "**.chd discs** can be played. .gdi stays the quickest kind: a .chd has to be unpacked while the game runs.",
+    "**Save states**: five for each game, with their time. Each takes about 27 MB on the hard drive. A loads one, X saves over it. For what you want to keep, save in the game as well: a later build may not take an old state.",
+    "**A folder for each game's saves**, with the game's name, for its memory card and its save states: saves\\Virtua Tennis [MK-51054]. The old cards are moved there at the first start. A folder that only has a number gets its name when that game is started.",
+    "**The saves can be somewhere else**, such as on F:, with the line saves_folder in settings.cfg.",
+    "**Memory card** in the menu shows what is saved on the game's card.",
+    "**The Dreamcast's own memory card screen** with a game's card in it: from \"Memory card\" in the menu, or with Y in the list of games. There saves can be copied to the shared card or deleted.",
+    "**Cheats**: files as RetroArch has them (.cht), in a folder named cheats, named like the game's folder. They are switched on and off under Options.",
+    "**Widescreen**: under Options, for games that Flycast knows how to change to it. Off at first.",
+    "The Dreamcast's language and region can be chosen under Options.",
+    "Pictures: bump maps are drawn as light on a surface, not as colours, and fog lies over videos that are part of a scene too."
+  ],
+  "Fixed": [
+    "**Dino Crisis** and **Deep Fighter** stopped with a red screen about 12 seconds after they started. Other games that prepare many pictures before they draw the first could do the same.",
+    "**Fur Fighters** stopped with a red screen after some minutes, and before that whole textures could turn white with the game at 9 fps. It needs more memory for its textures than there is as they were unpacked. They are now unpacked straight into place, with fewer bits where memory is short, and textures are moved together when a large one needs room. That helps every game with many or large textures.",
+    "**Star Wars Episode I: Jedi Power Battles**: a large grey wall could cover most of the picture, in the room with the green lights for instance. A surface that goes past the camera, with some of its corners behind it, was drawn as if those were far in front. It is cut off at the camera now, in all games. Please look out for large surfaces across the picture, or missing ones, in games with a camera close to walls.",
+    "**4x4 Evo** and other Windows CE games that swap parts of their drawing code in and out: after some minutes the memory could run out, and the game stopped with a red screen. The translated code doesn't grow any more there, and if memory does get short the emulator makes room and goes on.",
+    "A thin grey or coloured line at the right and the bottom edge of the picture, in **Centipede**'s movies for instance. Those games' pictures end a pixel or two early, which TVs of the time hid behind their frame. The last 2 of the Dreamcast's 640 columns and 480 lines are black in all games now.",
+    "When the hard drive fails to read a piece of the disc once, it is asked again. The game got an empty piece before.",
+    "A few calculations that were not exactly the Dreamcast's: multiplying 16-bit numbers by 1, results that are \"not a number\", and a compare of a result with the one before it.",
+    "An old piece of sound could be heard for a moment when a game was late.",
+    "When a game changes the strength of an echo or another sound effect while it plays, that no longer puts wrong sound into it.",
+    "A rarely used way of multiplying and adding stopped the emulator. We don't know yet which games use it.",
+    "The edges of fences, trees and other things with holes are cleaner, and what a game draws into a texture lands in the right place."
+  ],
+  "Faster": [
+    "**Virtua Tennis** and **Virtua Striker**: about 8% faster. Tennis has room to spare in a match now, where it was just under full speed. Striker is at about 93% in its hardest view, which was 88%.",
+    "**4x4 Evo**: the intro movie runs at full speed. It was at about 85%.",
+    "**4x4 Evo** and other Windows CE games that swap parts of their drawing code in and out: the translated code of each part is kept rather than made again hundreds of times a second. The title scene of 4x4 Evo went from about 44% to about 86% of full speed. It isn't at full speed yet.",
+    "**4x4 Evo** and others: code the game still needs is no longer thrown away when a new scene loads, which made loading slower.",
+    "**4 Wheel Thunder**: the first intro movie runs at about 96%, it was at about 28%. The main intro movie after it is at about 98%, it was at about 70%.",
+    "**Movies made with Sofdec's decoder** (the version in 4 Wheel Thunder): the parts that do most of the work run as code written for the Xbox's own CPU.",
+    "**Centipede** and other games that calculate with double precision (Carrier, Mortal Kombat Gold, Sonic Adventure and many Windows CE games among them): those calculations are done by code written for the Xbox's own CPU, about four times as fast. Centipede's slowest scene went from about 47% to about 71%.",
+    "**Evil Dead: Hail to the King** and others whose main loop measures its own time: the emulator's look for waiting stops sooner when it costs more than it saves. Evil Dead's movie runs at about 98 to 101%, it was at 71 to 84%.",
+    "**Games made with the same graphics library of Sega's** (about 30): their models' corners are worked out by code written for the Xbox's own CPU. Please look for models with wrong shapes, colours or shine.",
+    "**Windows CE games**: looking whether something is in the picture, and in some of them sending its triangles, is done by code written for the Xbox's own CPU too.",
+    "**Windows CE games** (Sega Rally 2, Bust-A-Move 4, Armada, Championship Surfer and others): fewer and shorter slowdowns while they load.",
+    "Games as .cdi or .cue images are read the same fast way as .gdi ones, so they load faster.",
+    "The compressed textures some games use for photos and films (YUV) are made about three times faster.",
+    "**All games**: the disc is read ahead while the game runs, so movies and loading stop less to wait for it.",
+    "**All games**: a game that waits a moment by counting down is recognised as waiting, which makes loading faster in many. AeroWings 2 went from 62% to 77% at its slowest while loading.",
+    "**All games**: a game that waits for the next picture by calling a function again and again is recognised as waiting, also right after an interrupt.",
+    "**All games**: a game that waits by looking at a clock is recognised as waiting even when interrupts come in between.",
+    "**All games**: when waiting is skipped, the game finds everything as if it had waited, to the last count of its clock.",
+    "**All games**: code that has to be checked for changes before it runs is checked faster.",
+    "**All games**: a movie whose picture the game doesn't mark as \"never repeated\" now has its colours made by the graphics chip.",
+    "**All games**: games that stop and start a hardware timer all the time cost less.",
+    "**All games**: the emulator is built with the compiler seeing the whole program at once, which makes all of them a little faster (about 1% in Virtua Tennis, more in movies)."
+  ]
+}
+},
+{
+"name": "2026-12-27e",
+"changes": {
+  "Faster": [
+    "**Virtua Tennis**: the stadium view went from 68% to 98%, and close-ups with the crowd are lighter for the graphics chip.",
+    "**Virtua Tennis**: a match went from about 90% to about 97%.",
+    "**Sega Rally 2**: a race went from about 80% to about 97%.",
+    "**All games**: late pictures are shown at once, vertices take 40 CPU cycles instead of 67, and code from old scenes is thrown away."
+  ],
+  "Fixed": [
+    "Triggers: one that rests a little above 0 no longer pages the list of games up, or counts as held in games.",
+    "A texture could be written over the table of translated code, which could crash a game."
+  ],
+  "New": [
+    "A readme for testers is in the zip."
+  ]
+}
+}
+]

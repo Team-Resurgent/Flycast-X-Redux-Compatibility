@@ -68,6 +68,11 @@ class Reports(unittest.TestCase):
                              issue(6, CPU="Upgraded CPU", CPU_speed="1400 MHz"))
         self.assertEqual({report["issue"] for report in reports}, {3, 4, 5, 6})
 
+    def test_every_build_counts(self):
+        reports, _ = collect(issue(1, Result="Crashes"), issue(2, **{"Flycast-X build": "2026-12-29"}), issue(3, **{"Flycast-X build": "2026-12-29"}))
+        self.assertEqual({(report["issue"], report["build"], report["result"]) for report in reports},
+                         {(1, "2026-12-27b", "crash"), (3, "2026-12-29", "great")})
+
     def test_hidden_and_other_issues(self):
         pull = {**issue(4), "pull_request": {}}
         self.assertEqual(collect(issue(1, labels=["invalid"]), issue(2, state="closed", reason="not_planned"), issue(3, title="It crashes"), pull),
@@ -90,6 +95,29 @@ class Known(unittest.TestCase):
         for change in ({"game": "ikarugo"}, {"result": "Great"}, {"date": "26/12/2026"}, {"cpu": "fast"}, {"memory": "512"}, {"problems": ["fps"]}):
             with self.assertRaises(ValueError, msg=change):
                 build.check_known({**self.LINE, **change}, GAMES, FORM)
+
+
+class Builds(unittest.TestCase):
+    ONE = {"name": "2026-12-27b", "test": ["ikaruga"], "changes": {"Fixed": ["**Ikaruga**: sound"]}}
+
+    def test_names(self):
+        for typed, name in (("2026-12-27e", "2026-12-27e"), ("2026-12-27-b", "2026-12-27b"), ("2026-12-29", "2026-12-29"),
+                            ("FLAYCAST REDUX -2026 -12-27E-", "2026-12-27e"), ("Flycast-X-Redux-2026-12-29.zip", "2026-12-29"),
+                            ("2026-12-27 build", "2026-12-27"), ("the newest", "the newest"), ("12/27", "12/27")):
+            self.assertEqual(collect(issue(**{"Flycast-X build": typed}))[0][0]["build"], name)
+
+    def test_right(self):
+        build.check_builds([{**self.ONE, "name": "2026-12-29"}, self.ONE], GAMES)
+        build.check_builds(json.loads((build.SITE / "builds.json").read_text(encoding="utf-8")), GAMES)
+
+    def test_wrong(self):
+        for change in ({"name": "29 December"}, {"test": ["ikarugo"]}, {"changes": {}},
+                       {"known": "text"}, {"highlights": ["**not closed"]}):
+            with self.assertRaises(ValueError, msg=change):
+                build.check_builds([{**self.ONE, **change}], GAMES)
+        for builds in ([], [self.ONE, self.ONE], [self.ONE, {**self.ONE, "name": "2026-12-29"}]):   # none, twice, oldest first
+            with self.assertRaises(ValueError):
+                build.check_builds(builds, GAMES)
 
 
 class Tidying(unittest.TestCase):

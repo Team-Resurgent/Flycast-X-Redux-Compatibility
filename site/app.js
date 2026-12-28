@@ -14,7 +14,7 @@ const inOrder = new Intl.Collator("en", { numeric: true }).compare;
 const REGIONS = { U: "USA", E: "Europe", J: "Japan" };
 const KINDS = { independent: "independent", unreleased: "unreleased", software: "browser or tool" };
 
-let form, repo, games;
+let form, repo, games, builds;
 const byId = new Map();
 const label = (list, id) => form[list].find(option => option.id === id)?.label ?? id;
 const wanted = { result: "", cpu: "", ram: "", kind: "", order: "latest", text: "" };
@@ -28,11 +28,20 @@ function verdict(reports) {
   return recent.find(report => votes[report.result] === most)?.result ?? "";
 }
 
-function badge(result, count) {
+function badge(result, ...more) {
   const node = make("span", { className: "badge", data: { result } }, label("results", result));
-  if (count > 1) node.append(" ", make("small", {}, `${count} reports`));
+  for (const text of more) node.append(" ", make("small", {}, text));
   return node;
 }
+
+/* What these reports say about each build, the newest first. Reports without a build's name come last, together. */
+function byBuild(reports) {
+  const about = {};
+  for (const report of reports) (about[/^\d{4}-\d\d-\d\d[a-z]?$/.test(report.build) ? report.build : ""] ??= []).push(report);
+  return Object.keys(about).sort(newestFirst).map(build => ({ build, result: verdict(about[build]), count: about[build].length }));
+}
+
+const notes = ({ build, count }) => [...count > 1 ? [`${count} reports`] : [], ...build ? [`build ${build}`] : []];
 
 /* The time of a report, or only its day: a day alone counts as older than any time on that day. */
 const when = report => report.time ?? report.date;
@@ -64,7 +73,10 @@ function prepare(list, reports) {
     game.on = [];
     for (const cpu of form.cpus) for (const memory of form.memory) {
       const some = game.reports.filter(report => report.cpu === cpu.id && report.memory === memory.id);
-      if (some.length) game.on.push({ cpu: cpu.id, memory: memory.id, result: verdict(some), count: some.length, latest: when(some[0]) });
+      if (!some.length) continue;
+      // the newest build tested counts; the ones before it are its history
+      const past = byBuild(some);
+      game.on.push({ cpu: cpu.id, memory: memory.id, latest: when(some[0]), past, ...past[0] });
     }
     game.row = row(game);
   }
@@ -88,16 +100,21 @@ function row(game) {
 function fill(game) {
   form.cpus.forEach((cpu, i) => {
     const lines = game.on.filter(on => on.cpu === cpu.id && (!wanted.ram || on.memory === wanted.ram)).map(on =>
-      make("div", { className: "on" }, make("small", {}, label("memory", on.memory)), badge(on.result, on.count)));
+      make("div", { className: "on" }, make("small", {}, label("memory", on.memory)), badge(on.result, ...notes(on), ...on.past[1] && on.past[1].result !== on.result ? [`was: ${label("results", on.past[1].result)}`] : [])));
     game.cells[i].replaceChildren(...lines.length ? lines : [make("span", { className: "blank", ariaLabel: "Not tested", role: "img" }, "–")]);
   });
 }
 
+const SHOWN = 5;   // reports of a game before "Show all"
+
 function details(game) {
   const cell = make("td", { colSpan: form.cpus.length + 1 });
   if (game.reports.length) {
+    for (const on of game.on) if (on.past.length > 1)
+      cell.append(make("div", { className: "past" }, make("b", {}, `${label("cpus", on.cpu)}, ${label("memory", on.memory)}, build by build`),
+        make("ol", {}, ...[...on.past].reverse().map(one => make("li", {}, badge(one.result, ...notes(one.build ? one : { ...one, build: "not given" })))))));
     const list = make("ul", { className: "reports" });
-    for (const report of game.reports) {
+    const add = reports => { for (const report of reports) {
       const on = `${label("cpus", report.cpu)}${report.mhz ? ` at ${report.mhz} MHz` : ""}, ${label("memory", report.memory)}`;
       const more = [
         report.build && `build ${report.build}`,
@@ -112,8 +129,14 @@ function details(game) {
       const text = make("div", {}, make("p", { className: "facts" }, on, who), make("p", { className: "facts" }, make("span", {}, more)));
       if (report.notes) text.append(make("p", { className: "notes" }, report.notes));
       list.append(make("li", {}, badge(report.result), text));
-    }
+    } };
+    add(game.reports.slice(0, SHOWN));
     cell.append(list);
+    if (game.reports.length > SHOWN) {
+      const all = make("button", { type: "button", className: "link more" }, `Show all ${game.reports.length} reports`);
+      all.addEventListener("click", () => { add(game.reports.slice(SHOWN)); all.remove(); });
+      cell.append(all);
+    }
   } else cell.append(make("p", { className: "quiet" }, "Nobody has tested this one yet."));
   const button = make("button", { type: "button", className: "second" }, "Report this game");
   button.addEventListener("click", () => openForm(game));
@@ -166,6 +189,40 @@ function show() {
   $("none").hidden = Boolean(shown.length);
   const tested = shown.filter(game => results(game).length).length;
   $("count").textContent = shown.length ? `${shown.length} ${shown.length === 1 ? "title" : "titles"}, ${tested} tested` : "";
+}
+
+/* The test builds, from builds.json. In its texts, **this** is bold. */
+const rich = text => text.split("**").map((part, i) => i % 2 ? make("b", {}, part) : part);
+const bullets = texts => make("ul", {}, ...texts.map(text => make("li", {}, ...rich(text))));
+
+function showBuilds() {
+  $("builds").append(...builds.map((build, i) => {
+    const node = make("article", {}, make("h3", {}, build.name, ...i ? [] : [" ", make("small", {}, "newest")]));
+    if (build.highlights?.length) node.append(bullets(build.highlights));
+    if (build.test?.length) node.append(make("h4", {}, "Please test these"), make("p", { className: "hint" }, "Choose a game to report how it runs."),
+      make("div", { className: "tests" }, ...build.test.map(id => {
+        const button = make("button", { type: "button", className: "second" }, byId.get(id).title);
+        button.addEventListener("click", () => openForm(byId.get(id)));
+        return button;
+      })));
+    else if (!i) node.append(make("h4", {}, "Please test any game"),
+      make("p", {}, "No particular games this time. Those last tested with an older build help the most."));
+    if (build.known?.length) node.append(make("h4", {}, "Known problems"), bullets(build.known));
+    const all = Object.entries(build.changes).flatMap(([heading, texts]) => [make("h4", {}, heading), bullets(texts)]);
+    if (build.highlights?.length) node.append(make("details", {}, make("summary", {}, "Show everything that changed"), ...all));
+    else node.append(...all);
+    return node;
+  }));
+  $("newest").textContent = builds[0].name;
+  $("summary").textContent = builds[0].summary ?? "";
+}
+
+/* #changes is the page about the builds; anything else is the list of games. */
+function route() {
+  const changes = location.hash === "#changes";
+  $("list").hidden = changes;
+  $("changes").hidden = !changes;
+  $("banner").hidden = changes || remember("flycast-x-build-seen") === builds[0].name;
 }
 
 /* The list of games in the report form: opens on a click or on typing. */
@@ -233,6 +290,9 @@ function buildForm() {
   for (const id of ["region", "image", "played"]) $(id).append(blank(), ...form[id].map(o => make("option", { value: o.id }, o.label)));
   $("problems").querySelector(".ticks").append(...form.problems.map(o =>
     make("label", {}, make("input", { type: "checkbox", name: "problems", value: o.id }), o.label)));
+  $("build").append(make("option", { value: "" }, "Choose your build"),
+    ...builds.map(({ name }, i) => make("option", { value: name }, i ? name : `${name} (newest)`)),
+    make("option", { value: "other" }, "Another build"));
 }
 
 const remember = (key, value) => { try { return value === undefined ? localStorage.getItem(key) : localStorage.setItem(key, value); } catch { return null; } };
@@ -246,8 +306,13 @@ function openForm(game) {
     const radio = [...$("form").querySelectorAll(`input[name=${name}]`)].find(node => node.value === last[name]);
     if (radio) radio.checked = true;
   }
-  for (const id of ["build", "mhz"]) if (last[id]) $(id).value = last[id];
+  if (last.mhz) $("mhz").value = last.mhz;
+  if (last.build && last.newest === builds[0].name) {   // after a new build, ask again
+    $("build").value = last.build;
+    if ($("build").value !== last.build) { $("build").value = "other"; $("build-other").value = last.build; }
+  }
   askSpeed();
+  askBuild();
   $("game").value = game?.title ?? "";
   pickList(false);
   sentView(false);
@@ -262,6 +327,10 @@ function askSpeed() {
   $("mhz").placeholder = cpu === "upgraded" ? "For example 1400" : "For example 800";
 }
 
+function askBuild() {
+  $("build-other").hidden = $("build").value !== "other";
+}
+
 function sentView(sent) {
   $("sent").hidden = !sent;
   $("fields").hidden = sent;
@@ -274,26 +343,27 @@ function send(event) {
   const game = title && (games.find(g => words(g.title) === title) ?? games.find(g => g.also?.some(name => words(name) === title)));
   const cpu = checked("cpu"), faster = cpu && cpu !== "stock";
   const mhz = Number($("mhz").value.replace(/\s*mhz$/i, ""));
+  const build = ($("build").value === "other" ? $("build-other") : $("build")).value.trim();
   const errors = [
     [$("game-error"), !game && "Choose a game from the list", $("game")],
     [$("result").querySelector(".error"), !checked("result") && "Choose how it runs", $("result").querySelector("input")],
     [$("cpus").querySelector(".error"), !cpu && "Choose a CPU", $("cpus").querySelector("input")],
     [$("mhz-error"), faster && !(Number.isInteger(mhz) && mhz >= 734 && mhz <= 2000) && "Enter a number between 734 and 2000", $("mhz")],
     [$("memories").querySelector(".error"), !checked("memory") && "Choose how much memory", $("memories").querySelector("input")],
-    [$("build-error"), !$("build").value.trim() && "Enter the build you tested", $("build")],
+    [$("build-error"), !build && "Choose the build you tested", $("build").value === "other" ? $("build-other") : $("build")],
   ];
   for (const [node, text] of errors) node.textContent = text || "";
   const first = errors.find(([, text]) => text);
   if (first) return first[2].focus();
 
-  remember("flycast-x-report", JSON.stringify({ cpu, memory: checked("memory"), mhz: faster ? $("mhz").value : "", build: $("build").value.trim() }));
+  remember("flycast-x-report", JSON.stringify({ cpu, memory: checked("memory"), mhz: faster ? $("mhz").value : "", build, newest: builds[0].name }));
   const problems = [...$("form").querySelectorAll("input[name=problems]:checked")].map(node => label("problems", node.value));
   // build.py reads these headings; the notes must stay last
   const parts = [
     ["Game", game.title], ["Game ID", game.id], ["Result", label("results", checked("result"))], ["CPU", label("cpus", cpu)],
     ...(faster ? [["CPU speed", `${mhz} MHz`]] : []),
     ["Memory", label("memory", checked("memory"))],
-    ["Flycast-X build", $("build").value.trim()],
+    ["Flycast-X build", build],
     ...[["Game version", "region"], ["Disc image", "image"], ["Played", "played"]].filter(([, id]) => $(id).value).map(([heading, id]) => [heading, label(id, $(id).value)]),
     ...(problems.length ? [["Problems", problems.join(", ")]] : []),
     ["Notes", $("notes").value.trim()],
@@ -314,10 +384,14 @@ async function start() {
     return answer.json();
   };
   let list, sent;
-  [list, form, sent] = await Promise.all(["games.json", "form.json", "reports.json"].map(load));
+  [list, form, sent, builds] = await Promise.all(["games.json", "form.json", "reports.json", "builds.json"].map(load));
   repo = sent.repo;
   prepare(list, sent.reports);
   buildForm();
+  showBuilds();
+  route();
+  addEventListener("hashchange", () => { route(); scrollTo(0, 0); if (!$("changes").hidden) $("changes-title").focus(); });
+  $("banner-close").addEventListener("click", () => { remember("flycast-x-build-seen", builds[0].name); $("banner").hidden = true; });
 
   $("repo").href = `https://github.com/${repo}/issues?q=is%3Aissue`;
   $("missing").href = newIssue("Missing game: ", "Title, region and year:\n");
@@ -342,6 +416,7 @@ async function start() {
   $("report-any").addEventListener("click", () => openForm());
   $("form").addEventListener("submit", send);
   $("form").addEventListener("change", event => {
+    if (event.target.id === "build") askBuild();
     if (event.target.name === "cpu") { $("mhz").value = ""; $("mhz-error").textContent = ""; askSpeed(); }
     const error = event.target.closest(".field, fieldset")?.querySelector(".error");
     if (error) error.textContent = "";

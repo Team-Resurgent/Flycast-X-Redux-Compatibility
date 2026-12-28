@@ -46,6 +46,13 @@ def plain(text, longest):
     return text[:longest].rstrip()
 
 
+def build_name(text):
+    """The name of a build as its zip has it, however it was typed: "FLYCAST -2026 -12-27E" is 2026-12-27e. Anything
+    else stays as it is."""
+    found = re.search(r"(20\d\d)\s*-\s*(\d\d)\s*-\s*(\d\d)(?!\d)(?:\s*-?\s*([a-z])(?![a-z]))?", text, re.I)
+    return f"{found[1]}-{found[2]}-{found[3]}{(found[4] or '').lower()}" if found else text
+
+
 def read(issue, games, form):
     """A report from an issue; raises Unreadable with what is wrong."""
     found = sections(issue.get("body") or "")
@@ -72,7 +79,7 @@ def read(issue, games, form):
     build = plain(found.get("Flycast-X build", "").replace("\n", " "), 40)
     if not build:
         raise Unreadable("Flycast-X build: this is empty")
-    report["build"] = build
+    report["build"] = build_name(build)
     for key, heading in (("region", "Game version"), ("image", "Disc image"), ("played", "Played")):
         value = choice(heading, form[key], needed=False)
         if value:
@@ -143,7 +150,7 @@ def tidy(issue, problem):
 
 def collect(issues, games, form):
     """The reports to show, and what was read or wrong for each issue. One person's newest report on a game with
-    the same CPU and memory replaces their older ones."""
+    the same CPU, memory and build replaces their older ones; those on other builds stay, to show what changed."""
     newest, outcome = {}, []
     for issue in sorted(filter(is_report, issues), key=lambda i: i["number"]):
         if is_hidden(issue):
@@ -154,7 +161,7 @@ def collect(issues, games, form):
             outcome.append((issue, str(problem)))
             continue
         outcome.append((issue, None))
-        newest[report["by"], report["game"], report["cpu"], report["memory"]] = report
+        newest[report["by"], report["game"], report["cpu"], report["memory"], report["build"]] = report
     return list(newest.values()), outcome
 
 
@@ -174,6 +181,29 @@ def check_known(line, games, form):
             if word not in allowed:
                 raise ValueError(f"{name}: {key} is {word!r}, but must be one of {', '.join(allowed)}")
     return report
+
+
+def check_builds(builds, games):
+    """The test builds of site/builds.json, newest first; raises ValueError with what is wrong."""
+    if not builds:
+        raise ValueError("there must be at least one build")
+    names = [build.get("name") for build in builds]
+    for name in names:
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d[a-z]?", str(name)):
+            raise ValueError(f"a build's name is {name!r}, but must look like 2026-12-27 or 2026-12-27b")
+    if names != sorted(set(names), reverse=True):
+        raise ValueError("the builds must be in order, newest first, each only once")
+    for build in builds:
+        for game in build.get("test", []):
+            if game not in games:
+                raise ValueError(f"{build['name']}: there is no game with the id {game!r}")
+        changes = build.get("changes")
+        if not isinstance(changes, dict) or not changes:
+            raise ValueError(f"{build['name']}: there are no changes")
+        for texts in (build.get("highlights", []), build.get("known", []), *changes.values()):
+            for text in texts if isinstance(texts, list) else [None]:
+                if not isinstance(text, str) or text.count("**") % 2:
+                    raise ValueError(f"{build['name']}: this must be a list of texts, each with ** before and after what is bold: {text!r}")
 
 
 def add_times(lines, reports, blame):
@@ -212,6 +242,10 @@ def main():
         reports = [check_known(line, games, form) for line in known]
     except ValueError as problem:   # not JSON, or a wrong word in it
         sys.exit(f"known.json: {problem}")
+    try:
+        check_builds(load(SITE / "builds.json"), games)
+    except ValueError as problem:
+        sys.exit(f"builds.json: {problem}")
     add_times(known, reports, subprocess.run(["git", "blame", "--line-porcelain", "known.json"], cwd=HERE, check=True,
                                              capture_output=True, encoding="utf-8").stdout)
 
