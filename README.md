@@ -20,6 +20,8 @@ shows it a few minutes later, and the issue is labelled and closed.
 - **A new test build:** add it at the top of `site/builds.json`. That shows the banner again to everyone and puts the
   build first in the form.
   - `name`: the date in the zip's name, such as `2026-12-29` or `2026-12-27b`
+  - `zip`: the zip's file name, for the Download buttons. First make a release here whose tag is the build's `name`, with
+    the zip in it. Never replace a zip: a changed one is a new build with a new letter.
   - `summary`: one line for the banner
   - `highlights`: the few things to read first; without them, all changes are shown at once
   - `test`: the `id`s of the games to test; without them, the page asks for any game. And `known`: problems testers should know about

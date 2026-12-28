@@ -194,6 +194,8 @@ def check_builds(builds, games):
     if names != sorted(set(names), reverse=True):
         raise ValueError("the builds must be in order, newest first, each only once")
     for build in builds:
+        if "zip" in build and not re.fullmatch(rf"[\w.-]*{build['name']}\.zip", str(build["zip"])):
+            raise ValueError(f"{build['name']}: the zip is {build['zip']!r}, but its name must end in {build['name']}.zip")
         for game in build.get("test", []):
             if game not in games:
                 raise ValueError(f"{build['name']}: there is no game with the id {game!r}")

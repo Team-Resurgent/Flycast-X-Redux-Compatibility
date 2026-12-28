@@ -107,11 +107,11 @@ class Builds(unittest.TestCase):
             self.assertEqual(collect(issue(**{"Flycast-X build": typed}))[0][0]["build"], name)
 
     def test_right(self):
-        build.check_builds([{**self.ONE, "name": "2026-12-29"}, self.ONE], GAMES)
+        build.check_builds([{**self.ONE, "name": "2026-12-29", "zip": "Flycast-X-Redux-2026-12-29.zip"}, self.ONE], GAMES)
         build.check_builds(json.loads((build.SITE / "builds.json").read_text(encoding="utf-8")), GAMES)
 
     def test_wrong(self):
-        for change in ({"name": "29 December"}, {"test": ["ikarugo"]}, {"changes": {}},
+        for change in ({"name": "29 December"}, {"test": ["ikarugo"]}, {"zip": "Flycast-X-Redux-2026-12-27.zip"}, {"zip": "../2026-12-27b.zip"}, {"changes": {}},
                        {"known": "text"}, {"highlights": ["**not closed"]}):
             with self.assertRaises(ValueError, msg=change):
                 build.check_builds([{**self.ONE, **change}], GAMES)

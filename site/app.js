@@ -195,9 +195,13 @@ function show() {
 const rich = text => text.split("**").map((part, i) => i % 2 ? make("b", {}, part) : part);
 const bullets = texts => make("ul", {}, ...texts.map(text => make("li", {}, ...rich(text))));
 
+/* A build's zip is in the release that has the build's name. */
+const zipOf = build => `https://github.com/${repo}/releases/download/${build.name}/${build.zip}`;
+
 function showBuilds() {
   $("builds").append(...builds.map((build, i) => {
     const node = make("article", {}, make("h3", {}, build.name, ...i ? [] : [" ", make("small", {}, "newest")]));
+    if (build.zip) node.append(make("a", { className: i ? "second" : "main", href: zipOf(build) }, `Download ${build.name}`));
     if (build.highlights?.length) node.append(bullets(build.highlights));
     if (build.test?.length) node.append(make("h4", {}, "Please test these"), make("p", { className: "hint" }, "Choose a game to report how it runs."),
       make("div", { className: "tests" }, ...build.test.map(id => {
@@ -215,6 +219,7 @@ function showBuilds() {
   }));
   $("newest").textContent = builds[0].name;
   $("summary").textContent = builds[0].summary ?? "";
+  if (builds[0].zip) Object.assign($("download"), { href: zipOf(builds[0]), hidden: false });
 }
 
 /* #changes is the page about the builds; anything else is the list of games. */

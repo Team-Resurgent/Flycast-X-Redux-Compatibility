@@ -1,6 +1,7 @@
 [
 {
 "name": "2026-12-29",
+"zip": "Flycast-X-Redux-2026-12-29.zip",
 "summary": "A menu in the game, save states, up to four players, and many fixes.",
 "highlights": [
   "**A menu in the game**: press Back. It has the controls, save states, cheats, changing discs and going back to the list of games. Holding Start + Back is gone.",
