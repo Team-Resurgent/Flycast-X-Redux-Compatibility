@@ -57,6 +57,12 @@ class Reports(unittest.TestCase):
         empty["body"] = None
         self.assertEqual(collect(empty)[0], [])
 
+    def test_photos_are_left_out_of_the_notes(self):
+        url = "https://github.com/user-attachments/assets/1234-abcd"
+        for photo in (f'<img width="800" alt="Image" src="{url}" />', f"![Image]({url})", f"[game.txt]({url})"):
+            self.assertEqual(collect(issue(notes=f"Red screen\n\n{photo}"))[0][0]["notes"], "Red screen")
+            self.assertNotIn("notes", collect(issue(notes=photo))[0][0])
+
     def test_notes_change_nothing_else(self):
         report = collect(issue(notes="x\n### Result\nCrashes\n### Notes\ny"))[0][0]
         self.assertEqual(report["result"], "great")

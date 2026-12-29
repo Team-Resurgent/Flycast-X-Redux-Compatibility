@@ -112,6 +112,7 @@
       <div class="field">
         <label for="notes">Notes</label>
         <textarea id="notes" name="notes" rows="3" maxlength="600" placeholder="Where does it slow down or crash? What does the speed display show?"></textarea>
+        <p class="hint" id="photo" hidden>If the screen turned red, take a photo of all of it, the first lines too. You can add it on GitHub in the next step.</p>
       </div>
     </div>
     <div class="dialog-foot">
@@ -120,6 +121,7 @@
     </div>
     <div class="dialog-body sent" id="sent" hidden>
       <p><strong>One step left: press Create on the GitHub page.</strong></p>
+      <p id="photo-sent" hidden>Have a photo of the red screen? Add it under your notes there before you press Create: drag it in, or use the button for adding files.</p>
       <p>Your result shows up here a few minutes after that. If GitHub didn't open, <a id="again" href="#" target="_blank" rel="noopener">open your report</a>.</p>
       <button type="button" class="main" id="done">Done</button>
     </div>

@@ -213,7 +213,7 @@ function showBuilds() {
       make("p", {}, "No particular games this time. Those last tested with an older build help the most."));
     if (build.known?.length) node.append(make("h4", {}, "Known problems"), bullets(build.known));
     const all = Object.entries(build.changes).flatMap(([heading, texts]) => [make("h4", {}, heading), bullets(texts)]);
-    if (build.highlights?.length) node.append(make("details", {}, make("summary", {}, "Show everything that changed"), ...all));
+    if (build.highlights?.length) node.append(make("details", { open: !i }, make("summary", {}, "Everything that changed"), ...all));
     else node.append(...all);
     return node;
   }));
@@ -318,12 +318,19 @@ function openForm(game) {
   }
   askSpeed();
   askBuild();
+  askPhoto();
   $("game").value = game?.title ?? "";
   pickList(false);
   sentView(false);
   $("dialog").showModal();
   $("fields").scrollTop = 0;
   (game ? $("form").querySelector("input[name=result]") : $("game")).focus();
+}
+
+/* The first lines of the red screen say most about a crash, and are too long to type. */
+function askPhoto() {
+  const hidden = !["crash", "noboot"].includes(checked("result"));
+  $("photo").hidden = $("photo-sent").hidden = hidden;
 }
 
 function askSpeed() {
@@ -422,6 +429,7 @@ async function start() {
   $("form").addEventListener("submit", send);
   $("form").addEventListener("change", event => {
     if (event.target.id === "build") askBuild();
+    if (event.target.name === "result") askPhoto();
     if (event.target.name === "cpu") { $("mhz").value = ""; $("mhz-error").textContent = ""; askSpeed(); }
     const error = event.target.closest(".field, fieldset")?.querySelector(".error");
     if (error) error.textContent = "";

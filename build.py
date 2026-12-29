@@ -88,7 +88,8 @@ def read(issue, games, form):
     problems = [option["id"] for option in form["problems"] if option["label"].lower() in ticked]
     if problems:
         report["problems"] = problems
-    notes = plain(found["Notes"], MAX_NOTES)
+    # a photo or file added on GitHub stays there; its code would only be clutter in the notes
+    notes = plain(re.sub(r"<img\b[^>]*>|!?\[[^\]\n]*\]\(https://github\.com/user-attachments/[^)\s]*\)", "", found["Notes"]), MAX_NOTES)
     if notes:
         report["notes"] = notes
     report["by"] = (issue.get("user") or {}).get("login") or "ghost"

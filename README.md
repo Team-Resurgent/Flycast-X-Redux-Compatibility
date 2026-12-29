@@ -23,7 +23,7 @@ shows it a few minutes later, and the issue is labelled and closed.
   - `zip`: the zip's file name, for the Download buttons. First make a release here whose tag is the build's `name`, with
     the zip in it. Never replace a zip: a changed one is a new build with a new letter.
   - `summary`: one line for the banner
-  - `highlights`: the few things to read first; without them, all changes are shown at once
+  - `highlights`: the few things to read first; all changes follow below them, open for the newest build
   - `test`: the `id`s of the games to test; without them, the page asks for any game. And `known`: problems testers should know about
   - `changes`: everything, under headings such as `New`, `Fixed` and `Faster`. `**This**` is bold.
 - **Hide a report:** close its issue as "not planned", label it `invalid`, or delete it.

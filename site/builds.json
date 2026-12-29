@@ -1,5 +1,68 @@
 [
 {
+"name": "2026-12-29d",
+"zip": "Flycast-X-Redux-2026-12-29d.zip",
+"summary": "Fewer crashes, shadows, controls you can set for each game, and many games are faster.",
+"highlights": [
+  "**Please stop using build 2026-12-29**: it can lock up the console in Ecco the Dolphin, and crash in large games.",
+  "**New builds can be installed from the list of games**: a line there says when there is one. Press White to see what is new, then A to install it.",
+  "**Any button or stick direction can be put on any other**, for all games or for one only.",
+  "**Shadows** that were missing are drawn, in Jet Grind Radio, Mortal Kombat Gold, Daytona USA 2001 and Virtua Striker 2 for instance.",
+  "**Fixed**: a fault that could crash any game now and then, the lock-up in Ecco the Dolphin, crashes in Soldier of Fortune, Panzer Front and other large games, and rooms turning white in Evil Dead.",
+  "**Fur Fighters**: the tutorial level that crashed for testers loads and runs in our test with 64 MB. Please test it again.",
+  "**Faster**: Virtual-On, Fatal Fury: Mark of the Wolves, Namco Museum, the 2K sports games, Windows CE games, and the movies of Mat Hoffman's Pro BMX, Evil Dead and Ms. Pac-Man Maze Madness.",
+  "**Sound and the disc drive** take the time they do on a Dreamcast, which should help games with wrong sounds or that stopped while loading.",
+  "**Thanks to TechProGabe**, who wrote the shadows, the sound's and the disc drive's timing, the skipping of sleep, and the fixes for NHL 2K2 and for GameShark and Action Replay discs."
+],
+"test": ["fur-fighters", "sonic-adventure-2", "evil-dead-hail-to-the-king", "dino-crisis", "jet-set-radio", "mortal-kombat-gold", "daytona-usa-2001", "virtua-striker-2", "panzer-front", "nfl-blitz-2001", "ecco-the-dolphin-defender-of-the-future", "soldier-of-fortune", "fatal-fury-mark-of-the-wolves", "namco-museum", "cyber-troopers-virtual-on-oratorio-tangram", "nfl-2k", "nba-2k", "ncaa-college-football-2k2-road-to-the-rose-bowl", "nhl-2k2", "ms-pac-man-maze-madness", "4x4-evo", "championship-surfer"],
+"known": [
+  "**Shadows on see-through surfaces** are not drawn yet, nor is what a game draws in other colours or textures inside a shadow's volume.",
+  "**Vigilante 8: 2nd Offense** can lock up the whole console, which then has to be switched off and on."
+],
+"changes": {
+  "New": [
+    "**New builds are announced in the list of games, and can be installed from there.** When the Xbox is on the Internet and there is a newer test build, a line in the list says so. White shows what is new in it, and A downloads and installs it: your BIOS, games, saves and settings stay as they are. White also looks for one whenever you like, and says whether you have the newest. No game waits for any of this, and it isn't in memory while a game runs. To have it look only when you press White, set look_for_updates to 0 in settings.cfg.",
+    "An update needs 16 MB free on the drive the emulator is on. If there is less, it says so and changes nothing.",
+    "**Any button or stick direction can be put on any other**: the Dreamcast's stick is in the menu's Controls now, a line for each direction, and both of the Xbox's sticks can go on anything. In a shooter that steps to the sides with X and B, put the left stick's left and right on X and B, and the right stick's on Stick Left and Stick Right. A stick on a stick stays as fine as it was.",
+    "**Controls for one game only**: \"Only for this game\" in the menu's Controls. The others keep the usual ones.",
+    "The list of games shows the name of your build, for reports, and the address of the page to report games on.",
+    "**The red screen after a crash** lists only what the emulator was doing, without numbers that only look like it. If you see one, please send a photo of all of it: the first lines say the most.",
+    "**Shadows** that games make with modifier volumes are drawn, at no cost in speed. Jet Grind Radio has them under everybody and beside its buildings; Mortal Kombat Gold, Daytona USA 2001, Virtua Striker 2 and Panzer Front were reported without theirs. Please look for shadows that are missing or in wrong places.",
+    "**Sound data** goes to the sound memory at close to the speed it does on a Dreamcast, and arrives when that is over. It was several times too fast. This should help Ecco the Dolphin, Dragon Riders, Omikron: The Nomad Soul, NBA 2K, NFL 2K and NCAA College Football 2K2, where sounds were wrong or an intro crashed. Please listen for sounds that are missing or late in other games.",
+    "**The disc drive** says what it is doing as a Dreamcast's does, with the time that takes. With a Dreamcast's BIOS, this is what Flycast fixed NFL Blitz 2001 stopping before a match with, and music that stops in Ms. Pac-Man Maze Madness: please try both. Save states made before still load; new ones don't load in older builds."
+  ],
+  "Fixed": [
+    "**All games**: the end of the memory for translated code could be the same as other memory of the emulator's, and each then wrote over the other. Whether it was depended on what else was in memory at the start, so this could crash any game now and then, after some minutes or when many textures were loaded.",
+    "**Fur Fighters**: the tutorial level that crashed for testers loads and runs in our test with 64 MB. Please test it again, and say whether you could finish that level.",
+    "**Evil Dead: Hail to the King**: parts of rooms no longer turn white after the inventory was open. The game puts such parts together in the Dreamcast's second picture buffer, cuts them out there, and only then draws them. That buffer was missing, for all games; what uses it, such as some masks, lights and see-through effects, is now drawn as on a Dreamcast.",
+    "**Ecco the Dolphin** no longer locks up the console after the SEGA logo, as it did in build 2026-12-29. A game that asks for a picture with nothing to be drawn in it can't do that any more.",
+    "**Soldier of Fortune**, **Panzer Front** and other large games no longer crash after a while. When textures needed some of the memory for translated code, the emulator stopped as soon as the code grew to the end of what was left.",
+    "**NHL 2K2** stopped in its credits menu, and **GameShark and Action Replay discs** stopped at a black screen. Both fixes are from Flycast.",
+    "A video's picture that can't be prepared for lack of memory is left out for once, where drawing it could have stopped the console.",
+    "Waiting loops that look at the clock are recognised again when the clock has come round, and one that looks at a stopped clock can't be taken for one that runs."
+  ],
+  "Faster": [
+    "**Virtual-On Oratorio Tangram**: fights run at full speed. They were at about 45%.",
+    "**Fatal Fury: Mark of the Wolves**: its slow start runs at about 94 to 102% of full speed. It was at about 45 to 58%.",
+    "**Namco Museum**: full speed nearly all the time. Its games ran at about 59 to 74%.",
+    "**Movies in Mat Hoffman's Pro BMX, Evil Dead: Hail to the King and Ms. Pac-Man Maze Madness**, and other games with the same kind of movie: they no longer drop to 24 to 51% of full speed. The worst moments are at 80 to 89% now.",
+    "**NFL 2K, NBA 2K** and the other sports games by the same maker: menus run at full speed, with time to spare. They were a little too slow all the time, and nearly stood still for some seconds after the start.",
+    "**Windows CE games** (4x4 Evo, Bust-A-Move 4, Armada, Caesars Palace 2000, Championship Surfer and others): finding out that the system only waits takes a fifth to a third of the time it did. 4x4 Evo is about 3% faster over all.",
+    "**4x4 Evo** and other Windows CE games: about 2% faster. Clearing the Dreamcast's cache, which they do line by line, takes a third of the time it did.",
+    "**Homebrew and indie games made with KallistiOS**, and others that put the CPU to sleep while they wait, are skipped to the next event at once.",
+    "Pictures that a game draws without the graphics chip, such as start screens and some movies, are shown with much less work.",
+    "Pictures that a game makes line by line, such as movies and arcade games' screens, are turned into the Xbox's form about a quarter faster.",
+    "**All games**: copying memory is much faster. Games that draw their picture themselves, and those that copy a lot, gain most.",
+    "**All games**: when a game searches through a table, the parts of it that come next are fetched from memory in advance. That is what most of the time in Fatal Fury went to.",
+    "**All games**: about 390 KB more memory for textures, from a table of sines that is a quarter of its size and gives the same values.",
+    "**All games**: textures that take their colours from a palette and have smaller copies for the distance leave the colours to the graphics chip, as others did already.",
+    "**All games**: divisions made step by step, and switching interrupts on and off, run as code written for the Xbox's own CPU. Nearly every game has such divisions.",
+    "**All games**: finding out where a game only waits costs less. Places that had been tried in vain were tried again thousands of times a second in some games, such as Hoyle Casino.",
+    "**All games**: waiting loops that divide, or look at the state of the CPU, can be skipped as others are."
+  ]
+}
+},
+{
 "name": "2026-12-29",
 "zip": "Flycast-X-Redux-2026-12-29.zip",
 "summary": "A menu in the game, save states, up to four players, and many fixes.",
@@ -11,8 +74,8 @@
   "**Fixed**: Dino Crisis and Deep Fighter stopped with a red screen soon after they started, and Fur Fighters after some minutes.",
   "**Faster**: Virtua Tennis, Virtua Striker, Centipede, 4x4 Evo, and the movies of 4 Wheel Thunder and Evil Dead."
 ],
-"test": ["dino-crisis", "deep-fighter", "fur-fighters", "star-wars-episode-i-jedi-power-battles", "centipede", "evil-dead-hail-to-the-king", "4x4-evo", "4-wheel-thunder", "virtua-tennis", "virtua-striker-2", "sega-rally-championship-2"],
 "known": [
+  "**Please don't use this build any more**: it can lock up the console in Ecco the Dolphin, and crash in large games. Take a newer one.",
   "**Vigilante 8: 2nd Offense** can lock up the whole console, which then has to be switched off and on. It is being looked into.",
   "**4x4 Evo** is still slow in a race, between about 50% and 80%. It also slows down for some seconds while it loads, before the movie."
 ],
