@@ -203,7 +203,7 @@ function showBuilds() {
     const node = make("article", {}, make("h3", {}, build.name, ...i ? [] : [" ", make("small", {}, "newest")]));
     if (build.zip) node.append(make("a", { className: i ? "second" : "main", href: zipOf(build) }, `Download ${build.name}`));
     if (build.highlights?.length) node.append(bullets(build.highlights));
-    if (build.test?.length) node.append(make("h4", {}, "Please test these"), make("p", { className: "hint" }, "Choose a game to report how it runs."),
+    if (!i && build.test?.length) node.append(make("h4", {}, "Please test these"), make("p", { className: "hint" }, "Choose a game to report how it runs."),
       make("div", { className: "tests" }, ...build.test.map(id => {
         const button = make("button", { type: "button", className: "second" }, byId.get(id).title);
         button.addEventListener("click", () => openForm(byId.get(id)));

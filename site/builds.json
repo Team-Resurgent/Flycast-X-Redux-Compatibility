@@ -1,5 +1,45 @@
 [
 {
+"name": "2026-12-30b",
+"zip": "Flycast-X-Redux-2026-12-30b.zip",
+"summary": "Many games are faster, and lines, shadows and signs no longer flicker.",
+"highlights": [
+  "**Full speed**, or close to it: Quake III Arena, Floigan Bros., Omikron: The Nomad Soul, Daytona USA 2001, Test Drive Le Mans, and the menus and story of Sonic Shuffle.",
+  "**Faster**: Draconus, Looney Tunes: Space Race, Virtua Tennis, Wacky Races, and Windows CE games such as Maximum Pool and 4x4 Evo, which load faster too.",
+  "**No more flicker** in the lines of Virtua Tennis's court, nor in road markings, shadows and signs of other games.",
+  "**Looney Tunes: Space Race**: no more white flames and white text in races.",
+  "**On a TV with 720p**, the thin lines between the parts of menus and flat backgrounds are gone.",
+  "**Vigilante 8: 2nd Offense** gets through its movies and into a match, where it locked up the console in older builds. Please test it again."
+],
+"test": ["quake-iii-arena", "sonic-shuffle", "looney-tunes-space-race", "virtua-tennis", "virtua-striker-2", "floigan-bros", "draconus-cult-of-the-wyrm", "test-drive-le-mans", "omikron-the-nomad-soul", "daytona-usa-2001", "vigilante-8-2nd-offense"],
+"known": [
+  "**Still too slow in places**: Maximum Pool (about 86% on average), 4x4 Evo (90%), Draconus and Wacky Races (93%), Gundam Side Story 0079 and Deep Fighter (95%), Flag to Flag (96%), and the races of Looney Tunes: Space Race.",
+  "**Shadows on see-through surfaces** are not drawn yet, nor is what a game draws in other colours or textures inside a shadow's volume."
+],
+"changes": {
+  "Faster": [
+    "**Quake III Arena**: menus and the first single player match run at full speed, without gaps in the sound. They were at about 88%, with moments at 64%. Other games that wait by looking at a clock over and over gain as well: finding out how long they will wait takes a third of the time.",
+    "**Sonic Shuffle**: the title and the menus run at 91 to 104% of full speed instead of 65%, the story's scenes at 100%. The game takes its finished picture back out of the video memory to zoom and blur it, which copied it a word at a time. Copies to and from that part of the video memory are now six times as fast in every game.",
+    "**Floigan Bros.**: full speed, where it ran at 78 to 90%. It asks for the time over and over while it waits, turned into seconds bit by bit, and none of that was seen as waiting. Other games that wait this way gain too.",
+    "**Omikron: The Nomad Soul** and **Daytona USA 2001**: a picture with many see-through layers takes as long to draw as it does on a Dreamcast. It was too short, so these games tried to draw more pictures than either console can. Omikron ran at about 82% and Daytona at 95%, both are at about full speed now.",
+    "**Test Drive Le Mans**: races run at full speed most of the time, where they went up and down between 75 and 100%. The game waits for the next picture by a counter with decimals, and that was not seen as waiting. Other games that wait this way gain too.",
+    "**Draconus** and other games that draw as fast as they can: the emulated CPU took less time for some calculations than the Dreamcast's does (it waits for results that aren't ready, for divisions most of all). Such games got to draw more pictures than on a Dreamcast, and all ran in slow motion for it. Draconus's busiest scenes ran at 56 to 84% and now go between 83% and full speed.",
+    "**Models whose corners are looked up by number in a big table** are drawn faster: the next corners are fetched from memory while the current one is being worked on. Draconus gains about 5% in its slow scenes.",
+    "**Games that keep variables right beside their code** run faster, and most do: that code was compared with what it was made from every time it ran. Virtua Tennis has 3% more room in a match and Wacky Races gains 2 to 3% in races. Windows CE games are left as they were, because their system would lose by it.",
+    "**Windows CE games in 3D**: the part of Microsoft's Direct3D that picks and turns the triangles, the same in nearly all of these games, is the Xbox's own code now, and so is the part that sends them on. Maximum Pool gains 1 to 3%, most of it where it is slowest, and 4x4 Evo about 1.5%.",
+    "**Windows CE games** (4x4 Evo, Maximum Pool, Sega Rally 2 and others) load faster: switching from one of their programs to another is now a few entries in a table instead of thousands."
+  ],
+  "Fixed": [
+    "**Virtua Tennis**: the lines of the court no longer flicker or lose pieces when the camera moves. The same goes for whatever other games draw right on top of something else, such as road markings, shadows and signs: depth is now as exact as the Xbox's graphics chip can hold it, up to 200 times more so on floors.",
+    "**Looney Tunes: Space Race**: no more white flames and white text in races. The textures of a race did not fit into the memory of a console with 64 MB, so some were left out and others made again for every picture. Those with up to 256 colours now take half the memory and look exactly the same. The demo race runs at 72 to 102% of full speed, its heavy parts were at 51 to 75%. Other games that are short of memory for textures gain too.",
+    "**Vigilante 8: 2nd Offense** gets through its movies and into a match, where it locked up the whole console in older builds. 2026-12-29d has the fix for it already, but it had not been tried with the game then.",
+    "**Games that take their finished picture back out of the video memory** get it now: to blur, zoom or fade one picture into the next, or to have it behind a menu. They got what was left there from before. In Sonic Shuffle the title zooms in with its blur, and the band of noise across it is gone. Only games that do this pay for it.",
+    "**All games on a TV with 720p**: the faint lines between the tiles of flat backgrounds and menus are gone, as in Looney Tunes: Space Race's menus. Flat pictures that lie side by side no longer have a thin line between them either, where the game left a gap smaller than one of the Dreamcast's pixels, as down the menus of Vigilante 8: 2nd Offense.",
+    "**The Dreamcast's logo at the start** no longer has a faint darker box under it. Many colours were one step of 255 too dark, in all games that give them as decimals; they are exact now."
+  ]
+}
+},
+{
 "name": "2026-12-29d",
 "zip": "Flycast-X-Redux-2026-12-29d.zip",
 "summary": "Fewer crashes, shadows, controls you can set for each game, and many games are faster.",
@@ -16,8 +56,7 @@
 ],
 "test": ["fur-fighters", "sonic-adventure-2", "evil-dead-hail-to-the-king", "dino-crisis", "jet-set-radio", "mortal-kombat-gold", "daytona-usa-2001", "virtua-striker-2", "panzer-front", "nfl-blitz-2001", "ecco-the-dolphin-defender-of-the-future", "soldier-of-fortune", "fatal-fury-mark-of-the-wolves", "namco-museum", "cyber-troopers-virtual-on-oratorio-tangram", "nfl-2k", "nba-2k", "ncaa-college-football-2k2-road-to-the-rose-bowl", "nhl-2k2", "ms-pac-man-maze-madness", "4x4-evo", "championship-surfer"],
 "known": [
-  "**Shadows on see-through surfaces** are not drawn yet, nor is what a game draws in other colours or textures inside a shadow's volume.",
-  "**Vigilante 8: 2nd Offense** can lock up the whole console, which then has to be switched off and on."
+  "**Shadows on see-through surfaces** are not drawn yet, nor is what a game draws in other colours or textures inside a shadow's volume."
 ],
 "changes": {
   "New": [
