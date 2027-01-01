@@ -1,5 +1,79 @@
 [
 {
+ "name": "2027-01-01",
+ "zip": "Flycast-X-Redux-2027-01-01.zip",
+ "summary": "All shadows are drawn, more games show their pictures, and there is a folder for .chd games, a rotated picture and 480 lines to choose.",
+ "highlights": [
+  "**Shadows on see-through surfaces** are drawn now, in games such as Dead or Alive 2, Daytona USA, Crazy Taxi and Jet Grind Radio.",
+  "**Several folders of games**, such as Roms and Roms-CHD: the Black button in the list goes from one to the next.",
+  "**Rotate this game's picture**, for games made for an upright screen, and **480 lines instead of 720**, for screens that show 720p badly. Both are in the menu (Back) under Options.",
+  "**Memory cards for players 2 to 4**, and a folder of its own for every homebrew game.",
+  "**No more white patches** in Quake III Arena, and no more white signs, walls and cars in Sega GT.",
+  "**These games show their pictures now**: Densha de Go! 2, Eisei Meijin III, Marionette Company, World Neverland Plus, and Armada's loading screens.",
+  "**Games as .chd** take 30% less work to unpack."
+ ],
+ "test": [
+  "dead-or-alive-2",
+  "daytona-usa-2001",
+  "crazy-taxi",
+  "jet-set-radio",
+  "wacky-races",
+  "quake-iii-arena",
+  "unreal-tournament",
+  "sega-gt",
+  "world-series-baseball-2k2",
+  "densha-de-go-2",
+  "armada",
+  "sega-extreme-sports",
+  "cosmic-smash",
+  "4-wheel-thunder",
+  "sonic-adventure-2",
+  "postal"
+ ],
+ "known": [
+  "**Daytona USA 2001 is slower than in 2026-12-30b** in the busiest parts of a race: about 87 to 92% there, where it was at full speed. It has shadows on see-through surfaces in every picture, which that build left out. We are working on it.",
+  "**Crazy Taxi** has less speed to spare for the same reason: it is mostly at full speed, but the busiest streets can dip for a moment, with a short gap in the sound.",
+  "**Still too slow in places**: Maximum Pool (about 85%), 4x4 Evo (95%), Dead or Alive 2's fights and Sonic Adventure 2's city level (about 90% at times), Virtua Striker 2 near the goal, Gundam Side Story 0079, Deep Fighter, and the races of Looney Tunes: Space Race.",
+  "**See-through surfaces with a second colour or texture for inside a shadow** get darker there instead. No game tried so far has any."
+ ],
+ "changes": {
+  "New": [
+   "**More than one folder of games.** Any folder next to Media whose name starts with \"Roms\" counts: Roms as before, and Roms-CHD, for example. The Black button in the list goes from one to the next, and the list opens with the last one again.",
+   "**Rotate this game's picture**, in the menu (Back) under Options: a quarter to the left or to the right, for games made for a screen on its side, such as the Atomiswave ports. Each game remembers its own.",
+   "**Lines of the picture**, in the menu under Options: 720 as before, or 480, for screens and capture devices that show 720p badly. It counts from the next start of the emulator, and is only there if the console's own settings allow 720p.",
+   "**Memory cards for players 2 to 4**: each controller that is plugged in has its own card for each game, in the game's folder under saves.",
+   "**Shadows on see-through surfaces** are drawn, and what a game draws in other colours or textures inside a shadow. Dead or Alive 2, Daytona USA, Crazy Taxi, Jet Grind Radio and many others have some."
+  ],
+  "Fixed": [
+   "**Quake III Arena**: no more white patches that come and go on floors, walls and ceilings. New in 2026-12-30b, and our mistake. Any game that draws surfaces twice may have had it.",
+   "**Sega GT**: signs, walls and cars no longer turn white or flicker in races. When a game's textures don't fit into the memory of a 64 MB console, the large ones are kept smaller until there is room again. Games whose textures fit look as before.",
+   "**World Series Baseball 2K2** gets through the screen before a game, where it ran out of memory and stopped.",
+   "**Densha de Go! 2, Eisei Meijin III, Marionette Company, World Neverland Plus** and the prototype of **Worms Pinball**: what they draw with polygons gets to the screen.",
+   "**Armada** shows its loading screens, where the screen was black for 15 seconds. Any game with loading screens or still pictures may gain.",
+   "**Xtreme Sports** has its shadows.",
+   "**Cosmic Smash**: see-through things hide what is behind them where the game draws its picture in several goes.",
+   "**Unreal Tournament** and others: small letters no longer have thin lines at their sides.",
+   "**No thin lines between the pieces of 2D pictures** with 720 lines: menus, displays and 2D games put together from tiles had faint or dashed lines where two pieces meet. Please look at Postal for this.",
+   "**Homebrew and indie games without a number of their own** no longer share one memory card and one set of saved states: each has its own folder in saves. The old shared folder stays with the game it is named after. Saves of the others are still in there too: copy its memory card.bin to the new folder of the game that misses them.",
+   "Games as .cue: the disc's music starts where it should when the file has pauses in it (PREGAP), and data tracks with sectors of 2336 bytes can be read.",
+   "The Dreamcast's own settings (language, date and so on) are no longer lost when the console is switched off while they are being written.",
+   "The part of the picture that a game limits its drawing to stays from one picture to the next, as on a Dreamcast. Flycast names Bokomu no Tatsujin for this.",
+   "Copying data to the very end of the Dreamcast's memory goes on at its start, as on the console."
+  ],
+  "Faster": [
+   "**4x4 Evo** has about 8% more speed where it is slowest, and its races 4%.",
+   "**Dead or Alive 2**: 5 to 6% in fights.",
+   "**Maximum Pool** and other Windows CE games: about 5% where it is slowest.",
+   "**Wacky Races**: 3 to 5% everywhere.",
+   "**Sonic Adventure 2**: 1 to 3% in its city level.",
+   "**Games as .chd**: unpacking the disc's data takes 30% less of the CPU's time, with code of our own for it.",
+   "**4 Wheel Thunder**'s loading screen runs at 96 to 101%, and other games that watch the clock while they load or have nothing to do gain too.",
+   "**New scenes start a little quicker** in all games: code that runs for the first time takes 9% less of the CPU's time.",
+   "**Flag to Flag** and other games that draw a picture and then use it as a texture: getting such a picture into the video memory takes a ninth of the CPU's time."
+  ]
+ }
+},
+{
 "name": "2026-12-30b",
 "zip": "Flycast-X-Redux-2026-12-30b.zip",
 "summary": "Many games are faster, and lines, shadows and signs no longer flicker.",
